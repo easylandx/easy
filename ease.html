@@ -51,7 +51,7 @@ html.m-red{--brand:#FF4D5E}html.m-orange{--brand:#FF9A1F}html.m-yellow{--brand:#
 html.m-blue{--brand:#4DA3FF}html.m-indigo{--brand:#8C84FF}html.m-violet{--brand:#C98CFF}html.m-mono{--brand:#B8BEC7}
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%}
 a{color:inherit}h1,h2,h3,p{margin:0}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
 padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
 background:radial-gradient(640px 420px at 6% -4%,color-mix(in srgb,var(--brand) 38%,transparent),transparent 70%),
 radial-gradient(560px 420px at 104% 104%,rgba(122,107,255,.2),transparent 70%),radial-gradient(420px 300px at 96% 4%,rgba(255,92,168,.14),transparent 70%),var(--bg);
@@ -178,6 +178,11 @@ body[data-pane=mission] .col-m,body[data-pane=display] .col-d{display:flex}
 @media (max-width:379px){.top .brand span{display:none}}
 @media (min-width:901px) and (max-width:1180px){.deck{grid-template-columns:minmax(290px,38%) minmax(0,1fr)}.top .tick{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.rubi-track.slide{transition:none}}
+/* ajuste movil: nada se sale de la pantalla */
+html{overflow-x:hidden}.top,.foot,.tabbar,.deck,.mission,.panel{min-width:0;max-width:100%}
+.ctas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctas3{grid-template-columns:repeat(3,minmax(0,1fr))}.btn{min-width:0}
+@media (max-width:900px){.tabbar{grid-template-columns:repeat(3,minmax(0,1fr))}.tabbar button,.tabbar a{min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:560px){.top .brand span{display:none}.top{gap:6px}.mapic{width:32px;height:32px}.mbtn,.chip{padding:7px 9px}}
 /* modos mono / fosforo */
 html.m-mono{background:#F1F1F1}html.m-mono body>*{filter:grayscale(1)}
 html.m-phos{color-scheme:dark;background:#020A04}
